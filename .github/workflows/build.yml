@@ -1,0 +1,43 @@
+name: Build Unsigned IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Stažení repozitáře
+        uses: actions/checkout@v4
+
+      - name: Instalace XcodeGen
+        run: brew install xcodegen
+
+      - name: Vygenerování Xcode projektu
+        run: xcodegen generate
+
+      - name: Kompilace aplikace bez podpisu
+        run: |
+          xcodebuild -project AirPodsTep.xcodeproj \
+            -scheme AirPodsTep \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Zabalení do IPA souboru
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/AirPodsTep.app Payload/
+          zip -r AirPodsTep.ipa Payload
+
+      - name: Nahrání hotového IPA ke stažení
+        uses: actions/upload-artifact@v4
+        with:
+          name: AirPodsTep-IPA
+          path: AirPodsTep.ipa
