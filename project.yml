@@ -1,0 +1,21 @@
+name: AirPodsTep
+options:
+  bundleIdPrefix: com.ptacek
+targets:
+  AirPodsTep:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - Sources
+    entitlements:
+      path: Sources/AirPodsTep.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: AirPods Tep
+        UILaunchScreen: {}
+        NSHealthShareUsageDescription: Aplikace potřebuje přístup ke čtení srdečního tepu ze sluchátek AirPods Pro 3.
