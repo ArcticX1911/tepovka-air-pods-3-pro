@@ -8,14 +8,10 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - Sources
-    entitlements:
-      path: Sources/AirPodsTep.entitlements
-      properties:
-        com.apple.developer.healthkit: true
-        com.apple.developer.healthkit.access: []
     info:
       path: Sources/Info.plist
       properties:
         CFBundleDisplayName: AirPods Tep
         UILaunchScreen: {}
-        NSHealthShareUsageDescription: Aplikace potřebuje přístup ke čtení srdečního tepu ze sluchátek AirPods Pro 3.
+        NSBluetoothAlwaysUsageDescription: Aplikace potřebuje přístup k Bluetooth pro čtení srdečního tepu ze sluchátek AirPods Pro 3.
+        NSBluetoothPeripheralUsageDescription: Aplikace potřebuje přístup k Bluetooth pro čtení srdečního tepu ze sluchátek AirPods Pro 3.
